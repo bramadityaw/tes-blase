@@ -1,0 +1,110 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Test Case
+|--------------------------------------------------------------------------
+|
+| The closure you provide to your test functions is always bound to a specific PHPUnit test
+| case class. By default, that class is "PHPUnit\Framework\TestCase". Of course, you may
+| need to change it using the "pest()" function to bind a different classes or traits.
+|
+*/
+
+pest()->extend(Tests\TestCase::class)
+    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+    ->in('Feature');
+
+pest()->extend(Tests\TestCase::class)
+    ->use(Eris\TestTrait::class)
+    ->in('Unit');
+
+/*
+|--------------------------------------------------------------------------
+| Expectations
+|--------------------------------------------------------------------------
+|
+| When you're writing tests, you often need to check that values meet certain conditions. The
+| "expect()" function gives you access to a set of "expectations" methods that you can use
+| to assert different things. Of course, you may extend the Expectation API at any time.
+|
+*/
+
+expect()->extend('toBeOne', function () {
+    return $this->toBe(1);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Functions
+|--------------------------------------------------------------------------
+|
+| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
+| project that you don't want to repeat in every file. Here you can also expose helpers as
+| global functions to help you to reduce the number of lines of code in your test files.
+|
+*/
+
+use App\Models\Admin;
+use App\Services\DepartmentService;
+use App\Models\Department;
+use App\Models\Employee;
+use App\Models\Supervisor;
+use Tests\TestCase;
+
+/**
+ * Set up an employee, a supervisor, and a department
+ * for testing.
+ *
+ * @param array<int, class-string<App\Models\User>> $models
+ * @param array<int, class-string<Illuminate\Database\Seeder>> $seeders
+ */
+function setup_employee($models = [], $seeders = [])
+{
+    foreach ($models as $model) {
+        $model::query()->delete();
+        $model::factory(5)->create();
+    };
+    foreach ($seeders as $seeder) {
+        test()->seed($seeder);
+    }
+    Admin::factory()->createOne();
+    $super = Supervisor::factory()->create();
+    $employee = Employee::factory()->state([
+        'super_id' => $super->id,
+    ])->createOne();
+    $department = Department::factory()->create();
+    (new DepartmentService)->registerUser($employee, $department);
+    return [$employee, $super, $department];
+}
+
+use App\Models\Approval;
+use App\Models\Request;
+use App\Services\ApprovalService;
+use Illuminate\Support\Lottery;
+
+function make_approval(Employee $employee, Supervisor $super, ?Request $req = null)
+{
+    $request = $req ?? Request::factory()->state([
+        'requester_id' => $employee->id,
+        'current_approver_id' => $super->id,
+    ])->createOne();
+    return Approval::factory()->state([
+        'approver_id' => $super->id,
+        'request_id' => $request->id,
+    ])->createOne();
+}
+
+function acted_approval(string $action, null|Approval $approval = null,)
+{
+    Event::fake();
+
+    return (new ApprovalService)->act(
+        $approval ?? make_approval(),
+        $action,
+        Lottery::odds(1, 3)
+            ->winner(fn() => '')
+            ->loser(fn() => fake()->text())
+            ->choose()
+    );
+}

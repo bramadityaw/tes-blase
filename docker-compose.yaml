@@ -1,0 +1,42 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.dockerfile
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www/
+    depends_on:
+        - "db"
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.dockerfile
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www/
+    depends_on:
+        - "app"
+    ports:
+      - 8080:80
+  db:
+    image: mysql:5.7
+    volumes:
+      - dbdata:/var/lib/mysql
+    environment:
+        MYSQL_DATABASE: ${DB_DATABASE}
+        MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+        MYSQL_PASSWORD: ${DB_PASSWORD}
+        MYSQL_USER: ${DB_USERNAME}
+    ports:
+        - 33061:3306
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    environment:
+      PMA_HOST: db
+    depends_on:
+        - "db"
+    ports:
+      - 8000:80
+volumes:
+  dbdata:

@@ -1,0 +1,42 @@
+{
+    "No data yet": "Belum ada data",
+    "Edit": "Ubah",
+    "Create": "Tambah",
+    "Hello!": "Halo!",
+
+    "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.": "Lupa password? Tidak masalah. Cukup beritahu email Anda dan kami akan mengirimkan link untuk membuat password baru.",
+    "Email Password Reset Link": "Kirim Link Password Baru",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Bila Anda kesulitan menekan tombol \":actionText\", copy paste URL berikut ke browser:",
+
+    "Reset Password Notification": "Notifikasi Atur Ulang Password",
+    "You are receiving this email because we received a password reset request for your account.": "Anda menerima email ini karena kami menerima permintaan membuat password baru untuk akun Anda",
+    "Reset Password": "Atur Ulang Password",
+    "This password reset link will expire in :count minutes.": "Link untuk membuat password baru akan kedaluwarsa dalam :count menit.",
+    "If you did not request a password reset, no further action is required.": "Jika Anda tidak meminta pengaturan ulang password, abaikan e-mail ini.",
+
+    "stock": "stok",
+    "save": "simpan",
+    "department": "departemen",
+    "name": "nama",
+    "price": "harga",
+    "brand": "merek",
+    "category": "kategori",
+    "super": "atasan",
+    "supervisor": "atasan",
+    "asset": "barang",
+    "user": "pengguna",
+    "approval": "persetujuan",
+    "purchase": "pembelian",
+    "request": "permintaan",
+    "unit": "satuan",
+
+    "approved": "disetujui",
+    "draft": "draf",
+    "sent": "terkirim",
+    "rejected": "ditolak",
+
+    "requester": "peminta",
+    "notified": "menunggu",
+
+    "address": "alamat"
+}

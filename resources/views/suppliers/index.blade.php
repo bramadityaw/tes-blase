@@ -1,0 +1,13 @@
+<x-app-layout>
+    <x-index-table
+        subject='suppliers'
+        :rows='$suppliers'
+        :columns="[
+            'name',
+            'address',
+            'phone_no',
+            'pic',
+        ]"
+    >
+    </x-index-table>
+</x-app-layout>
